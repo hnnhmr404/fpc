@@ -1,7 +1,6 @@
 #include <iostream>
 #include <iomanip>
 #include <string>
-#include <limits>
 #include <cctype>
 using namespace std;
 
@@ -37,52 +36,194 @@ void gpaEstimator();
 void dataSummaryGenerator();
 void targetScorePlanner();
 
+int main()
+{
+    int choice;
+
+    do
+    {
+        cout << "MYELEARN ASSISTANT SYSTEM" << endl << endl;
+        cout << "1. Weighted Score Calculator" << endl;
+        cout << "2. GPA Estimator" << endl;
+        cout << "3. Data Summary Generator" << endl;
+        cout << "4. Target Score Planner" << endl;
+        cout << "5. Exit" << endl;
+
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                weightedScoreCalculator();
+                break;
+
+            case 2:
+                gpaEstimator();
+                break;
+
+            case 3:
+                dataSummaryGenerator();
+                break;
+
+            case 4:
+                targetScorePlanner();
+                break;
+
+            case 5:
+                cout << "\nThank you for using MyELearn Assistant System!" << endl;
+                break;
+
+            default:
+                cout << "Invalid choice. Please try again." << endl;
+        }
+    } while (choice != 5);
+
+    return 0;
+}
+
+// Convert numerical score into letter grade
+string getGrade(double score)
+{
+    if (score >= 90)
+        return "A+";
+    else if (score >= 80)
+        return "A";
+    else if (score >= 75)
+        return "A-";
+    else if (score >= 70)
+        return "B+";
+    else if (score >= 65)
+        return "B";
+    else if (score >= 60)
+        return "B-";
+    else if (score >= 55)
+        return "C+";
+    else if (score >= 50)
+        return "C";
+    else if (score >= 45)
+        return "D";
+    else
+        return "F";
+}
+
+// Convert numerical score into grade point
+double getGradePoint(double score)
+{
+    if (score >= 90)
+        return 4.00;
+    else if (score >= 80)
+        return 4.00;
+    else if (score >= 75)
+        return 3.67;
+    else if (score >= 70)
+        return 3.33;
+    else if (score >= 65)
+        return 3.00;
+    else if (score >= 60)
+        return 2.67;
+    else if (score >= 55)
+        return 2.33;
+    else if (score >= 50)
+        return 2.00;
+    else if (score >= 45)
+        return 1.00;
+    else
+        return 0.00;
+}
+
+
+// Convert letter grade into grade point
+double convertGrade(string grade)
+{
+    for (int i = 0; i < grade.length(); i++)
+    {
+        grade[i] = toupper(grade[i]);
+    }
+
+    if (grade == "A+" || grade == "A")
+        return 4.00;
+    else if (grade == "A-")
+        return 3.67;
+    else if (grade == "B+")
+        return 3.33;
+    else if (grade == "B")
+        return 3.00;
+    else if (grade == "B-")
+        return 2.67;
+    else if (grade == "C+")
+        return 2.33;
+    else if (grade == "C")
+        return 2.00;
+    else if (grade == "D")
+        return 1.00;
+    else if (grade == "F")
+        return 0.00;
+    else
+        return -1;
+}
+
 // Feature 1: Weighted Score Calculator
-void weightedScoreCalculator()
+void weightedScoreCalculator() 
 {
     int numComponents;
-    double mark, weightage;
+    double mark, totalMark, weightage;
     double totalScore = 0;
     double totalWeight = 0;
+    double percentage;
     string componentName;
 
-    cout << "\nWEIGHTED SCORE CALCULATOR"<<endl;
+    cout << "\nWEIGHTED SCORE CALCULATOR" << endl;
     cout << "Enter number of components: ";
     cin >> numComponents;
 
+    if (numComponents <= 0)
+    {
+        cout << "Invalid number of components." << endl;
+        return;
+    }
+
     for (int i = 1; i <= numComponents; i++)
     {
-            cout << "\nComponent " << i << endl;
+        cout << "\nComponent " << i << endl;
 
-            cout << "Enter component name: ";
-            cin.ignore(); 
-            getline(cin, componentName); 
+        cout << "Enter component name: ";
+        cin.ignore();
+        getline(cin, componentName);
 
-            cout << "Enter marks obtained: ";
-            cin >> mark;
+        cout << "Enter marks obtained: ";
+        cin >> mark;
+
+        cout << "Enter total marks of the component: ";
+        cin >> totalMark;
 
         cout << "Enter weightage (%): ";
         cin >> weightage;
 
-        if (mark < 0 || mark > 100 || weightage < 0 || weightage > 100)
+        if (mark < 0 || totalMark <= 0 || mark > totalMark ||
+            weightage < 0 || weightage > 100)
         {
-            cout << "Invalid marks or weightage."<<endl;
+            cout << "Invalid marks, total marks or weightage." << endl;
             return;
         }
 
-        totalScore += (mark * weightage) / 100;
+        percentage = (mark / totalMark) * 100;
+
+        totalScore += (percentage * weightage) / 100;
+
         totalWeight += weightage;
     }
 
     if (totalWeight != 100)
     {
-        cout << "\n Invalid total weightage."<<endl;
-        cout << "The total weightage must equal 100%."<<endl;
+        cout << "\nInvalid total weightage." << endl;
+        cout << "The total weightage must equal 100%." << endl;
     }
     else
     {
         string grade = getGrade(totalScore);
         double point = getGradePoint(totalScore);
+
         savedTotalScore = totalScore;
         savedGrade = grade;
         savedGradePoint = point;
@@ -90,8 +231,8 @@ void weightedScoreCalculator()
 
         cout << fixed << setprecision(2);
 
-        cout << " \n CALCULATION RESULT "<<endl;
-        cout << "Total Score: " << totalScore << endl;
+        cout << "\nCALCULATION RESULT" << endl;
+        cout << "Total Score: " << totalScore << "%" << endl;
         cout << "Grade: " << grade << endl;
         cout << "Grade Point: " << point << endl;
     }
@@ -273,132 +414,4 @@ void targetScorePlanner()
         cout << "Required Marks in Remaining Assessment: " << savedNeeded << "%" << endl;
     }
     targetCalculated = true;
-}
-
-// Convert numerical score into letter grade
-string getGrade(double score)
-{
-    if (score >= 90)
-        return "A+";
-    else if (score >= 80)
-        return "A";
-    else if (score >= 75)
-        return "A-";
-    else if (score >= 70)
-        return "B+";
-    else if (score >= 65)
-        return "B";
-    else if (score >= 60)
-        return "B-";
-    else if (score >= 55)
-        return "C+";
-    else if (score >= 50)
-        return "C";
-    else if (score >= 45)
-        return "D";
-    else
-        return "F";
-}
-
-
-// Convert numerical score into grade point
-double getGradePoint(double score)
-{
-    if (score >= 90)
-        return 4.00;
-    else if (score >= 80)
-        return 4.00;
-    else if (score >= 75)
-        return 3.67;
-    else if (score >= 70)
-        return 3.33;
-    else if (score >= 65)
-        return 3.00;
-    else if (score >= 60)
-        return 2.67;
-    else if (score >= 55)
-        return 2.33;
-    else if (score >= 50)
-        return 2.00;
-    else if (score >= 45)
-        return 1.00;
-    else
-        return 0.00;
-}
-
-
-// Convert letter grade into grade point
-double convertGrade(string grade)
-{
-    for (int i = 0; i < grade.length(); i++)
-    {
-        grade[i] = toupper(grade[i]);
-    }
-
-    if (grade == "A+" || grade == "A")
-        return 4.00;
-    else if (grade == "A-")
-        return 3.67;
-    else if (grade == "B+")
-        return 3.33;
-    else if (grade == "B")
-        return 3.00;
-    else if (grade == "B-")
-        return 2.67;
-    else if (grade == "C+")
-        return 2.33;
-    else if (grade == "C")
-        return 2.00;
-    else if (grade == "D")
-        return 1.00;
-    else if (grade == "F")
-        return 0.00;
-    else
-        return -1;
-}
-
-int main()
-{
-    int choice;
-
-    do
-    {
-        cout << "MYELEARN ASSISTANT SYSTEM" << endl << endl;
-        cout << "1. Weighted Score Calculator" << endl;
-        cout << "2. GPA Estimator" << endl;
-        cout << "3. Data Summary Generator" << endl;
-        cout << "4. Target Score Planner" << endl;
-        cout << "5. Exit" << endl;
-
-        cout << "Enter your choice: ";
-        cin >> choice;
-
-        switch (choice)
-        {
-            case 1:
-                weightedScoreCalculator();
-                break;
-
-            case 2:
-                gpaEstimator();
-                break;
-
-            case 3:
-                dataSummaryGenerator();
-                break;
-
-            case 4:
-                targetScorePlanner();
-                break;
-
-            case 5:
-                cout << "\nThank you for using MyELearn Assistant System!" << endl;
-                break;
-
-            default:
-                cout << "Invalid choice. Please try again." << endl;
-        }
-    } while (choice != 5);
-
-    return 0;
 }
