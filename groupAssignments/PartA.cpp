@@ -46,27 +46,25 @@ void weightedScoreCalculator()
     double totalWeight = 0;
     string componentName;
 
-
-  cout << "\nWEIGHTED SCORE CALCULATOR"<<endl;
+    cout << "\nWEIGHTED SCORE CALCULATOR"<<endl;
     cout << "Enter number of components: ";
     cin >> numComponents;
 
-for (int i = 1; i <= numComponents; i++)
+    for (int i = 1; i <= numComponents; i++)
     {
-        cout << "\nComponent " << i << endl;
+            cout << "\nComponent " << i << endl;
 
-        cout << "Enter component name: ";
-        cin.ignore(); 
-        getline(cin, componentName); 
+            cout << "Enter component name: ";
+            cin.ignore(); 
+            getline(cin, componentName); 
 
-        cout << "Enter marks obtained: ";
-        cin >> mark;
+            cout << "Enter marks obtained: ";
+            cin >> mark;
 
- cout << "Enter weightage (%): ";
+        cout << "Enter weightage (%): ";
         cin >> weightage;
 
-        if (mark < 0 || mark > 100 ||
-            weightage < 0 || weightage > 100)
+        if (mark < 0 || mark > 100 || weightage < 0 || weightage > 100)
         {
             cout << "Invalid marks or weightage."<<endl;
             return;
@@ -74,8 +72,7 @@ for (int i = 1; i <= numComponents; i++)
 
         totalScore += (mark * weightage) / 100;
         totalWeight += weightage;
-
- }
+    }
 
     if (totalWeight != 100)
     {
@@ -86,7 +83,6 @@ for (int i = 1; i <= numComponents; i++)
     {
         string grade = getGrade(totalScore);
         double point = getGradePoint(totalScore);
-        // Save results for Data Summary Generator
         savedTotalScore = totalScore;
         savedGrade = grade;
         savedGradePoint = point;
@@ -119,7 +115,6 @@ void gpaEstimator()
     cout << "Enter number of subjects: ";
     cin >> numSubjects;
 
-
     for (int i = 1; i <= numSubjects; i++)
     {
         cout << "\nSubject " << i << endl;
@@ -133,7 +128,7 @@ void gpaEstimator()
         cout << "Enter credit hours: ";
         cin >> creditHours;
 
-    gradePoint = convertGrade(grade);
+        gradePoint = convertGrade(grade);
 
         if (gradePoint == -1 || creditHours <= 0)
         {
@@ -142,7 +137,6 @@ void gpaEstimator()
         }
 
         qualityPoints = gradePoint * creditHours;
-
         totalQualityPoints += qualityPoints;
         totalCreditHours += creditHours;
     }
@@ -150,7 +144,6 @@ void gpaEstimator()
     if (totalCreditHours > 0)
     {
         GPA = totalQualityPoints / totalCreditHours;
-        // Save results for Data Summary Generator
         savedGPA = GPA;
         savedQualityPoints = totalQualityPoints;
         savedCreditHours = totalCreditHours;
@@ -160,18 +153,12 @@ void gpaEstimator()
         cout << fixed << setprecision(2);
 
         cout << "GPA RESULT " <<endl ;
-        cout << "Total Quality Points: "
-             << totalQualityPoints << endl;
-
-        cout << "Total Credit Hours: "
-             << totalCreditHours << endl;
-
+        cout << "Total Quality Points: " << totalQualityPoints << endl;
+        cout << "Total Credit Hours: " << totalCreditHours << endl;
         cout << "Overall GPA: " << GPA << endl;
     }
     else
-    {
         cout << "Unable to calculate GPA.\n";
-    }
 }
 
 
@@ -179,10 +166,7 @@ void gpaEstimator()
 void dataSummaryGenerator()
 {
     cout << "\nDATA SUMMARY GENERATOR" << endl;
-
     cout << fixed << setprecision(2);
-
-    // Display Feature 1 results
     cout << "\n[WEIGHTED SCORE CALCULATOR]" << endl;
 
     if (scoreCalculated == true)
@@ -192,62 +176,38 @@ void dataSummaryGenerator()
         cout << "Grade Point: " << savedGradePoint << endl;
     }
     else
-    {
         cout << "No weighted score calculated yet." << endl;
-    }
 
-    // Display Feature 2 results
     cout << "\n[GPA ESTIMATOR]" << endl;
 
     if (gpaCalculated == true)
     {
-        cout << "Number of Subjects: "
-             << savedNumSubjects << endl;
-
-        cout << "Total Quality Points: "
-             << savedQualityPoints << endl;
-
-        cout << "Total Credit Hours: "
-             << savedCreditHours << endl;
-
+        cout << "Number of Subjects: " << savedNumSubjects << endl;
+        cout << "Total Quality Points: " << savedQualityPoints << endl;
+        cout << "Total Credit Hours: " << savedCreditHours << endl;
         cout << "Overall GPA: " << savedGPA << endl;
     }
     else
-    {
         cout << "No GPA calculated yet." << endl;
-    }
 
-    // Display Feature 4 results
     cout << "\n[TARGET SCORE PLANNER]" << endl;
 
     if (targetCalculated == true)
     {
-        cout << "Weighted Marks Earned: "
-             << savedEarned << endl;
-
-        cout << "Target Status: "
-             << savedTargetStatus << endl;
+        cout << "Weighted Marks Earned: " << savedEarned << endl;
+        cout << "Target Status: " << savedTargetStatus << endl;
 
         if (savedTargetStatus == "Not achievable")
         {
-            cout << "Highest Possible Score: "
-                 << savedHighest << endl;
-
-            cout << "Highest Possible Grade: "
-                 << savedHighestGrade << endl;
+            cout << "Highest Possible Score: " << savedHighest << endl;
+            cout << "Highest Possible Grade: " << savedHighestGrade << endl;
         }
         else
-        {
-            cout << "Required Marks in Remaining Assessment: "
-                 << savedNeeded << "%" << endl;
-        }
+            cout << "Required Marks in Remaining Assessment: " << savedNeeded << "%" << endl;
     }
     else
-    {
         cout << "No target score calculated yet." << endl;
-    }
 }
-
 
 // Feature 4: Target Score Planner
 void targetScorePlanner()
@@ -256,12 +216,9 @@ void targetScorePlanner()
     double remainingWeightage;
 
     cout << "\nTARGET SCORE PLANNER" << endl;
-
-    // Input completed coursework weightage
     cout << "Enter completed coursework weightage (%): ";
     cin >> weightage;
 
-    // Validate weightage
     if (weightage < 0 || weightage >= 100)
     {
         cout << "Invalid weightage." << endl;
@@ -269,7 +226,6 @@ void targetScorePlanner()
         return;
     }
 
-    // Input coursework mark
     cout << "Enter coursework mark obtained (0-100): ";
     cin >> courseworkMark;
 
@@ -279,7 +235,6 @@ void targetScorePlanner()
         return;
     }
 
-    // Input desired final score
     cout << "Enter desired final score (0-100): ";
     cin >> targetScore;
 
@@ -289,61 +244,34 @@ void targetScorePlanner()
         return;
     }
 
-    // Calculate remaining weightage
     remainingWeightage = 100 - weightage;
-
-    // Calculate weighted marks already earned
     savedEarned = courseworkMark * weightage / 100;
-
-    // Calculate marks required in remaining assessment
-    savedNeeded = (targetScore - savedEarned)
-                  * 100 / remainingWeightage;
+    savedNeeded = (targetScore - savedEarned) * 100 / remainingWeightage;
 
     cout << fixed << setprecision(2);
-
     cout << "\nPLANNER RESULT" << endl;
+    cout << "Weighted Marks Earned: " << savedEarned << endl;
 
-    cout << "Weighted Marks Earned: "
-         << savedEarned << endl;
-
-    // Check whether the target has already been reached
     if (savedNeeded < 0)
-    {
         savedNeeded = 0;
-    }
 
-    // Check whether the target is achievable
     if (savedNeeded > 100)
     {
         savedTargetStatus = "Not achievable";
-
-        // Calculate highest possible final score
         savedHighest = savedEarned + remainingWeightage;
-
-        // Determine highest possible grade
         savedHighestGrade = getGrade(savedHighest);
 
-        cout << "Target Status: "
-             << savedTargetStatus << endl;
-
-        cout << "Highest Possible Score: "
-             << savedHighest << endl;
-
-        cout << "Highest Possible Grade: "
-             << savedHighestGrade << endl;
+        cout << "Target Status: " << savedTargetStatus << endl;
+        cout << "Highest Possible Score: " << savedHighest << endl;
+        cout << "Highest Possible Grade: " << savedHighestGrade << endl;
     }
     else
     {
         savedTargetStatus = "Achievable";
 
-        cout << "Target Status: "
-             << savedTargetStatus << endl;
-
-        cout << "Required Marks in Remaining Assessment: "
-             << savedNeeded << "%" << endl;
+        cout << "Target Status: " << savedTargetStatus << endl;
+        cout << "Required Marks in Remaining Assessment: " << savedNeeded << "%" << endl;
     }
-
-    // Save calculation status
     targetCalculated = true;
 }
 
@@ -402,7 +330,6 @@ double getGradePoint(double score)
 // Convert letter grade into grade point
 double convertGrade(string grade)
 {
-    // Convert lowercase letters to uppercase
     for (int i = 0; i < grade.length(); i++)
     {
         grade[i] = toupper(grade[i]);
@@ -465,14 +392,12 @@ int main()
                 break;
 
             case 5:
-                cout << "\nThank you for using "
-                     << "MyELearn Assistant System!" << endl;
+                cout << "\nThank you for using MyELearn Assistant System!" << endl;
                 break;
 
             default:
                 cout << "Invalid choice. Please try again." << endl;
         }
-
     } while (choice != 5);
 
     return 0;
