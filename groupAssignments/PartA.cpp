@@ -71,7 +71,7 @@ int main()
                 break;
 
             case 5:
-                cout << "\nThank you for using MyELearn Assistant System!" << endl;
+                cout << "\nThank you for using MyELearn Assistant System!\n";
                 break;
 
             default:
